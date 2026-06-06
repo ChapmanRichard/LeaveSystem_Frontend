@@ -9,6 +9,8 @@ interface EnvelopeLike {
   errors?: Array<{ field?: string; detail?: string }>;
 }
 
+const AUTH_TOKEN_STORAGE_KEY = 'askleave.auth.token';
+
 const normalizeError = (error: AxiosError): ApiError => {
   const responseData = error.response?.data as EnvelopeLike | { message?: string } | undefined;
   const responseMessage = responseData && 'message' in responseData ? responseData.message : undefined;
@@ -32,6 +34,11 @@ const createHttpClient = (): AxiosInstance => {
   });
 
   client.interceptors.request.use((config) => {
+    const token = localStorage.getItem(AUTH_TOKEN_STORAGE_KEY);
+    if (token) {
+      config.headers.Authorization = `Bearer ${token}`;
+    }
+
     return config;
   });
 

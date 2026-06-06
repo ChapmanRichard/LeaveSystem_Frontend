@@ -40,3 +40,20 @@ export const AppSearchInput = ({ className, fullWidth = true, ...rest }: AppInpu
     />
   );
 };
+
+export const AppPasswordInput = ({ className, fullWidth = true, ...rest }: AppInputProps): JSX.Element => {
+  return (
+    <Input.Password
+      {...rest}
+      className={[
+        FIELD_BASE_CLASS,
+        FIELD_FOCUS_CLASS,
+        '[&.ant-input-affix-wrapper-focused]:!border-rust-red [&.ant-input-affix-wrapper-focused]:!shadow-none',
+        fullWidth ? 'w-full' : '',
+        className ?? '',
+      ]
+        .filter(Boolean)
+        .join(' ')}
+    />
+  );
+};

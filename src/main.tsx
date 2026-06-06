@@ -27,8 +27,8 @@ root.render(
     <ConfigProvider
       theme={{
         token: {
-          colorPrimary: '#2563eb',
-          borderRadius: 16,
+          colorPrimary: '#9a3412',
+          borderRadius: 6,
           fontSize: 14,
         },
       }}

@@ -8,7 +8,7 @@ export { AppEmptyState } from './AppEmptyState';
 export { AppCheckbox, AppCheckboxGroup } from './AppCheckbox';
 export { AppFormField } from './AppFormField';
 export { AppInfoDialog } from './AppInfoDialog';
-export { AppInput, AppSearchInput } from './AppInput';
+export { AppInput, AppPasswordInput, AppSearchInput } from './AppInput';
 export { AppMetricCard } from './AppMetricCard';
 export { AppPagination } from './AppPagination';
 export { AppRadioGroup } from './AppRadioGroup';
