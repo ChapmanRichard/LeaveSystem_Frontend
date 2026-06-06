@@ -17,9 +17,9 @@ interface AppConfirmDialogProps {
 }
 
 export const AppConfirmDialog = ({
-  cancelText = '取消',
+  cancelText = 'Cancel',
   confirmLoading = false,
-  confirmText = '确认',
+  confirmText = 'Confirm',
   content,
   open,
   title,

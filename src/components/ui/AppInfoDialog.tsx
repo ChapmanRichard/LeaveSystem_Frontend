@@ -17,7 +17,7 @@ export const AppInfoDialog = ({
   open,
   title,
   description,
-  okText = '知道了',
+  okText = 'Understood',
   onClose,
 }: AppInfoDialogProps): JSX.Element => {
   return (

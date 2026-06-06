@@ -11,13 +11,13 @@ const renderFallback = ({ error, resetErrorBoundary }: FallbackProps): JSX.Eleme
   return (
     <Result
       status="500"
-      title="页面运行异常"
+      title="Application Module Error"
       subTitle={error.message}
       extra={
         <Space direction="vertical" size={12}>
-          <Typography.Text type="secondary">局部模块已被隔离，建议重试或刷新页面。</Typography.Text>
+          <Typography.Text type="secondary">This module has been isolated. Please retry or refresh the page.</Typography.Text>
           <Button type="primary" onClick={resetErrorBoundary}>
-            重试
+            Retry
           </Button>
         </Space>
       }

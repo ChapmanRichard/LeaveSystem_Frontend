@@ -1,11 +1,13 @@
+import { useState } from 'react';
 import { Outlet, useLocation, useNavigate } from 'react-router-dom';
 
 import { BellOutlined, MenuFoldOutlined, MenuUnfoldOutlined, ToolOutlined } from '@ant-design/icons';
 import { Badge, Layout, Menu, Space, Typography } from 'antd';
-import { Factory } from 'lucide-react';
+import { Factory, LogOut } from 'lucide-react';
 
-import { AppButton } from '@/components/ui';
+import { AppButton, AppConfirmDialog, appToast } from '@/components/ui';
 import { getNavigationItems } from '@/constants/navigation';
+import { clearAuthToken } from '@/hooks/useAuth';
 import { useUiStore } from '@/store/uiStore';
 
 const { Header, Sider, Content } = Layout;
@@ -17,6 +19,7 @@ const PAGE_TITLES: Record<string, string> = {
 export const AdminLayout = (): JSX.Element => {
   const navigate = useNavigate();
   const location = useLocation();
+  const [isLogoutConfirmOpen, setIsLogoutConfirmOpen] = useState(false);
   const { sidebarCollapsed, toggleSidebar } = useUiStore();
 
   const pathParts = location.pathname.split('/').filter(Boolean);
@@ -28,6 +31,13 @@ export const AdminLayout = (): JSX.Element => {
         : `/${pathParts[0]}`;
   const pageTitle = PAGE_TITLES[selectedKey] ?? 'Workspace';
   const navigationItems = getNavigationItems();
+
+  const handleLogout = (): void => {
+    clearAuthToken();
+    setIsLogoutConfirmOpen(false);
+    appToast.success('Logout successful');
+    navigate('/login', { replace: true });
+  };
 
   return (
     <Layout className="min-h-screen bg-stone-50">
@@ -71,6 +81,15 @@ export const AdminLayout = (): JSX.Element => {
           <AppButton tone="info" icon={<Factory size={14} />} className="!px-3">
             PLANT
           </AppButton>
+          <AppButton
+            tone="reject"
+            icon={<LogOut size={14} aria-hidden="true" />}
+            onClick={() => setIsLogoutConfirmOpen(true)}
+            className="!px-3"
+            aria-label="Logout"
+          >
+            LOG OUT
+          </AppButton>
         </Space>
       </Header>
 
@@ -101,6 +120,15 @@ export const AdminLayout = (): JSX.Element => {
           </Content>
         </Layout>
       </Layout>
+      <AppConfirmDialog
+        open={isLogoutConfirmOpen}
+        title="Confirm Sign Out"
+        content="Signing out will clear the current access token and return you to the sign-in page."
+        cancelText="Stay Signed In"
+        confirmText="Sign Out"
+        onCancel={() => setIsLogoutConfirmOpen(false)}
+        onConfirm={handleLogout}
+      />
     </Layout>
   );
 };

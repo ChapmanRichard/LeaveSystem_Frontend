@@ -47,11 +47,11 @@ export const UiKitPage = (): JSX.Element => {
 
       <Card className="rounded-md border border-stone-200 shadow-none" title="Button Variants">
         <Space wrap>
-          <AppButton tone="cancel" onClick={() => appToast.info('Cancel action')}>取消</AppButton>
-          <AppButton tone="confirm" onClick={() => appToast.success('Confirm action')}>确认</AppButton>
-          <AppButton tone="agree" onClick={() => appToast.success('Agreed')}>同意</AppButton>
-          <AppButton tone="reject" onClick={() => appToast.error('Rejected')}>拒绝</AppButton>
-          <AppButton tone="info" onClick={() => setInfoOpen(true)}>信息框</AppButton>
+          <AppButton tone="cancel" onClick={() => appToast.info('Cancel action')}>Cancel</AppButton>
+          <AppButton tone="confirm" onClick={() => appToast.success('Confirm action')}>Confirm</AppButton>
+          <AppButton tone="agree" onClick={() => appToast.success('Agreed')}>Approve</AppButton>
+          <AppButton tone="reject" onClick={() => appToast.error('Rejected')}>Reject</AppButton>
+          <AppButton tone="info" onClick={() => setInfoOpen(true)}>Information</AppButton>
         </Space>
         <div className="mt-3">
           <Tag className="rounded-sm border-stone-300 bg-stone-100 text-stone-700">duration-200</Tag>
@@ -60,9 +60,9 @@ export const UiKitPage = (): JSX.Element => {
 
       <Card className="rounded-md border border-stone-200 shadow-none" title="Dialog + Drawer Variants">
         <Space wrap>
-          <AppButton tone="confirm" onClick={() => setConfirmOpen(true)}>打开确认框</AppButton>
-          <AppButton tone="info" onClick={() => setInfoOpen(true)}>打开信息框</AppButton>
-          <AppButton tone="neutral" onClick={() => setDrawerOpen(true)}>打开抽屉</AppButton>
+          <AppButton tone="confirm" onClick={() => setConfirmOpen(true)}>Open Confirm Dialog</AppButton>
+          <AppButton tone="info" onClick={() => setInfoOpen(true)}>Open Information Dialog</AppButton>
+          <AppButton tone="neutral" onClick={() => setDrawerOpen(true)}>Open Drawer</AppButton>
         </Space>
       </Card>
 
@@ -149,9 +149,9 @@ export const UiKitPage = (): JSX.Element => {
 
       <AppDrawer open={drawerOpen} title="Industrial Drawer" onClose={() => setDrawerOpen(false)}>
         <Space direction="vertical" size={12} className="w-full">
-          <Typography.Text className="text-stone-600">Drawer 组件已按工业风主题封装。</Typography.Text>
+          <Typography.Text className="text-stone-600">The drawer component is standardized for the industrial visual system.</Typography.Text>
           <AppButton tone="confirm" onClick={() => setDrawerOpen(false)}>
-            关闭
+            Close
           </AppButton>
         </Space>
       </AppDrawer>
