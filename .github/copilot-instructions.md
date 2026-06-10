@@ -100,16 +100,16 @@
 - 对危险操作进行确认与结果追踪，避免误操作。
 
 ## 9. Skill 调用与执行策略
-- 当创建或修改页面、组件、布局、表单、表格、弹窗时，优先遵循 `ui-component-reuse-rust-red` Skill。
-- 涉及 API 函数实现时遵循 `api-contract-implementation` Skill。
-- 涉及 API 错误文案提取、状态码归一和 toast/Result 展示时，必须遵循 `api-contract-implementation` Skill，并优先复用 `src/api/apiError.ts`。
-- 涉及表单规则与派生字段时遵循 `form-validation-derived-fields` Skill。
-- 涉及页面状态编排时遵循 `page-orchestration-state-machine` Skill。
-- 涉及统一页面状态容器、页面 loading/empty/error/success/unauthorized 编排时，必须遵循 `page-orchestration-state-machine` Skill，并优先复用 `AppPageStateShell`。
-- 涉及查询/变更缓存策略时遵循 `react-query-hook-composition` Skill。
-- 涉及 Query Key 常量统一、失效范围设计、缓存联动与 `setQueryData` 更新时，必须遵循 `react-query-hook-composition` Skill，并优先复用共享 Query Key 入口。
-- 涉及角色访问控制时遵循 `route-role-guard` Skill。
-- 交付前统一执行 `delivery-consistency-validation` Skill 的检查思路。
+- 当创建或修改页面、组件、布局、表单、表格、弹窗时，优先遵循 `asl-general-ui-component-reuse-rust-red` Skill。
+- 涉及 API 函数实现时遵循 `asl-general-api-contract-implementation` Skill。
+- 涉及 API 错误文案提取、状态码归一和 toast/Result 展示时，必须遵循 `asl-general-api-contract-implementation` Skill，并优先复用 `src/api/apiError.ts`。
+- 涉及表单规则与派生字段时遵循 `asl-general-form-validation-derived-fields` Skill。
+- 涉及页面状态编排时遵循 `asl-general-page-orchestration-state-machine` Skill。
+- 涉及统一页面状态容器、页面 loading/empty/error/success/unauthorized 编排时，必须遵循 `asl-general-page-orchestration-state-machine` Skill，并优先复用 `AppPageStateShell`。
+- 涉及查询/变更缓存策略时遵循 `asl-general-react-query-hook-composition` Skill。
+- 涉及 Query Key 常量统一、失效范围设计、缓存联动与 `setQueryData` 更新时，必须遵循 `asl-general-react-query-hook-composition` Skill，并优先复用共享 Query Key 入口。
+- 涉及角色访问控制时遵循 `asl-general-route-role-guard` Skill。
+- 交付前统一执行 `asl-general-delivery-consistency-validation` Skill 的检查思路。
 
 ## 10. 交付前检查清单 (必须执行)
 每次改动后至少完成以下检查：

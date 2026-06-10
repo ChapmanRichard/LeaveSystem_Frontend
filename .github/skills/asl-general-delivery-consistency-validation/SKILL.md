@@ -1,5 +1,5 @@
 ---
-name: delivery-consistency-validation
+name: asl-general-delivery-consistency-validation
 description: 在 AskLeave 功能交付前执行类型、流程、权限与 UI 一致性验证，降低回归风险
 ---
 

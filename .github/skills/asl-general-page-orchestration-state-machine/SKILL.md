@@ -1,5 +1,5 @@
 ---
-name: page-orchestration-state-machine
+name: asl-general-page-orchestration-state-machine
 description: 在 AskLeave 页面层实现可维护的交互编排与统一页面状态容器，保持单向数据流和可预测行为
 ---
 

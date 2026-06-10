@@ -1,5 +1,5 @@
 ---
-name: route-role-guard
+name: asl-general-route-role-guard
 description: 在 AskLeave 中为业务页面接入角色守卫路由，统一未授权访问处理
 ---
 

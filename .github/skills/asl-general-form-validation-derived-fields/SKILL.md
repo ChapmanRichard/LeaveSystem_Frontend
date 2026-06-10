@@ -1,5 +1,5 @@
 ---
-name: form-validation-derived-fields
+name: asl-general-form-validation-derived-fields
 description: 在 AskLeave 表单中实现规则校验与派生字段联动，确保提交数据准确可控
 ---
 

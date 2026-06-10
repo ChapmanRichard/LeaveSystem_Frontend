@@ -1,5 +1,5 @@
 ---
-name: react-query-hook-composition
+name: asl-general-react-query-hook-composition
 description: 在 AskLeave 项目中用 useQuery/useMutation 组装业务 Hook，并统一 Query Key 常量、失效范围与缓存策略
 ---
 

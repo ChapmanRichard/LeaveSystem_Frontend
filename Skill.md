@@ -1,6 +1,10 @@
-# AskLeave 前端复用技能库（8 Skills）
+# AskLeave 前端复用技能库（映射工作区最新 Skills）
+
+> 说明：最新可用 Skill 以工作区根目录 `skills/` 为准。本文档同步维护“前端场景 -> 外部 skills 目录”映射，不再以 `.github/skills` 作为主索引。
 
 ## Skill 1: API 接口契约实现 Skill
+
+- 对应最新 Skill：`skills/asl-general-api-contract-implementation/`
 
 ### 规则
 - API 文件统一放在 `src/api`，按业务域拆分（如 `leaveRequestApi.ts`、`approvalApi.ts`）。
@@ -34,6 +38,8 @@
 
 ## Skill 2: React Query 业务 Hook 组装 Skill
 
+- 对应最新 Skill：`skills/asl-general-react-query-hook-composition/`
+
 ### 规则
 - Hook 放在 `src/hooks`，命名 `useXxx`。
 - Query Key 使用常量导出，保证跨模块可复用。
@@ -63,6 +69,8 @@
 
 ## Skill 3: 服务层业务编排与消息封装 Skill
 
+- 对应最新 Skill：`skills/asl-general-service-orchestration/`
+
 ### 规则
 - 复杂业务动作放在 `src/services`，不直接堆在页面组件。
 - Service 负责业务语义和结果摘要文案，不负责 UI 状态。
@@ -91,6 +99,8 @@
 ---
 
 ## Skill 4: 页面编排与交互状态机 Skill
+
+- 对应最新 Skill：`skills/asl-general-page-orchestration-state-machine/`
 
 ### 规则
 - 页面组件只负责编排：数据读取、事件绑定、布局组合。
@@ -123,6 +133,8 @@
 
 ## Skill 5: 路由与角色鉴权守卫 Skill
 
+- 对应最新 Skill：`skills/asl-general-route-role-guard/`
+
 ### 规则
 - 路由集中在 `src/router/AppRouter.tsx`。
 - 角色守卫统一通过 `RoleRoute` 组件实现。
@@ -153,6 +165,8 @@
 
 ## Skill 6: UI 封装组件优先复用 Skill（Rust-Red）
 
+- 对应最新 Skill：`skills/asl-general-ui-component-reuse-rust-red/`
+
 ### 规则
 - 页面中优先使用 `src/components/ui` 导出的封装组件。
 - 表单控件必须优先使用 `AppFormField/AppInput/AppSelect/AppDateRangePicker/AppInputNumber/AppTextArea`。
@@ -181,6 +195,8 @@
 ---
 
 ## Skill 7: 表单校验与派生字段联动 Skill
+
+- 对应最新 Skill：`skills/asl-general-form-validation-derived-fields/`
 
 ### 规则
 - 表单模型先定义 TypeScript 接口（如 `LeaveFormValues`）。
@@ -212,6 +228,8 @@
 
 ## Skill 8: 交付前一致性验证 Skill
 
+- 对应最新 Skill：`skills/asl-general-delivery-consistency-validation/`
+
 ### 规则
 - 每次功能改动后必须执行类型检查与构建验证。
 - 至少进行一轮关键业务路径手工回归。
@@ -241,4 +259,4 @@
 ## 使用建议（落地方式）
 - 将本文件作为项目级技能手册，新增页面时先匹配最接近的 Skill 再编码。
 - PR 描述建议引用“Skill 编号 + 验证清单结果”，提高评审效率。
-- 若后续你希望自动调用，可再拆分为 8 个独立目录技能文件（每个 Skill 一个目录）。
+- 如需自动调用，请优先引用工作区根目录 `skills/` 下对应目录，而不是 `.github/skills` 中的旧副本。

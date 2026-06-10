@@ -1,15 +1,18 @@
 # AskLeave Skills Index
 
-以下技能可在项目中复用：
+以下技能名称已按工作区根目录 `skills/` 同步更新：
 
-1. api-contract-implementation
-2. react-query-hook-composition
-3. service-orchestration
-4. page-orchestration-state-machine
-5. route-role-guard
-6. ui-component-reuse-rust-red
-7. form-validation-derived-fields
-8. delivery-consistency-validation
+1. `asl-general-api-contract-implementation`
+2. `asl-general-react-query-hook-composition`
+3. `asl-general-service-orchestration`
+4. `asl-general-page-orchestration-state-machine`
+5. `asl-general-route-role-guard`
+6. `asl-general-ui-component-reuse-rust-red`
+7. `asl-general-form-validation-derived-fields`
+8. `asl-general-delivery-consistency-validation`
 
-每个技能文件路径均为：
-- .github/skills/<skill-name>/SKILL.md
+主索引路径：
+- `skills/<skill-name>/`
+
+说明：
+- `.github/skills/<skill-name>/SKILL.md` 为项目内旧副本或兼容引用，不作为最新名称来源。

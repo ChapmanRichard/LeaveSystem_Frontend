@@ -1,5 +1,5 @@
 ---
-name: service-orchestration
+name: asl-general-service-orchestration
 description: 在 AskLeave 项目中将复杂业务动作下沉到 src/services，统一业务摘要与调用编排
 ---
 

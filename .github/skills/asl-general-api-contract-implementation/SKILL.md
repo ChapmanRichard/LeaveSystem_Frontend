@@ -1,5 +1,5 @@
 ---
-name: api-contract-implementation
+name: asl-general-api-contract-implementation
 description: 在 AskLeave 项目中按统一契约实现 src/api 接口函数，确保类型、路径、调用方式一致
 ---
 

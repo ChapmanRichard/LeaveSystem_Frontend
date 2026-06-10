@@ -1,5 +1,5 @@
 ---
-name: ui-component-reuse-rust-red
+name: asl-general-ui-component-reuse-rust-red
 description: 在 AskLeave 中优先复用 src/components/ui 封装组件并遵循 Rust-Red 工业视觉规范
 ---
 
