@@ -1,262 +1,263 @@
 # AskLeave 前端复用技能库（映射工作区最新 Skills）
+# AskLeave Frontend Reuse Skill Library (Mapped to the Latest Workspace Skills)
 
-> 说明：最新可用 Skill 以工作区根目录 `skills/` 为准。本文档同步维护“前端场景 -> 外部 skills 目录”映射，不再以 `.github/skills` 作为主索引。
+> Note: the latest available Skills are based on the workspace root `skills/` directory. This document maintains the mapping of “frontend scenario -> external skills directory” and no longer uses `.github/skills` as the primary index.
 
-## Skill 1: API 接口契约实现 Skill
+## Skill 1: API Interface Contract Implementation Skill
 
-- 对应最新 Skill：`skills/asl-general-api-contract-implementation/`
+- Corresponding latest Skill: `skills/asl-general-api-contract-implementation/`
 
-### 规则
-- API 文件统一放在 `src/api`，按业务域拆分（如 `leaveRequestApi.ts`、`approvalApi.ts`）。
-- 仅通过 `httpClient` 发起请求，不在业务代码直接使用 axios。
-- 每个接口函数只做一件事：请求并返回 `response.data`（或 `void`）。
-- 请求/响应类型必须使用 `src/api/types.ts` 中定义的 DTO 或 Payload。
-- URL 语义清晰，动作型接口使用子路径（如 `/submit`、`/cancel`、`/decision`）。
+### Rules
+- API files are uniformly placed in `src/api` and split by business domain, such as `leaveRequestApi.ts` and `approvalApi.ts`.
+- Requests are sent only through `httpClient`; do not use axios directly in business code.
+- Each API function does only one thing: send the request and return `response.data` (or `void`).
+- Request/response types must use DTOs or Payloads defined in `src/api/types.ts`.
+- URLs must have clear semantics; action-oriented APIs use subpaths such as `/submit`, `/cancel`, and `/decision`.
 
-### 工作流
-1. 在 `src/api/types.ts` 新增业务 DTO、Payload、枚举。
-2. 在对应业务 API 文件中新增函数并导出。
-3. 使用 `httpClient.get/post/put/delete`，设置准确泛型。
-4. 在页面或 Hook 侧仅消费导出的 typed API 函数，不写请求细节。
-5. 若涉及联调，优先保证 mock 与正式路径一致。
+### Workflow
+1. Add business DTOs, Payloads, and enums in `src/api/types.ts`.
+2. Add and export functions in the corresponding business API file.
+3. Use `httpClient.get/post/put/delete` and set accurate generics.
+4. In pages or Hooks, only consume exported typed API functions; do not write request details.
+5. If joint debugging is involved, prioritize keeping mock paths consistent with production paths.
 
-### 参考用例
-- 参考 `src/api/leaveRequestApi.ts`：
+### Reference Cases
+- Refer to `src/api/leaveRequestApi.ts`:
   - `getLeaveRequests`
   - `createLeaveRequest`
   - `postManagerDecision`
-- 参考 `src/api/httpClient.ts`：统一注入 token 和 `X-Mock-User-Id`。
+- Refer to `src/api/httpClient.ts`: unified token and `X-Mock-User-Id` injection.
 
-### 验证清单
-- [ ] 新增 API 函数是否都返回明确类型。
-- [ ] 是否不存在页面中直接调用 axios 的情况。
-- [ ] URL 与业务动作命名是否可读。
-- [ ] 所有请求是否走 `httpClient`。
-- [ ] 错误对象是否可由统一 `ApiError` 处理。
-
----
-
-## Skill 2: React Query 业务 Hook 组装 Skill
-
-- 对应最新 Skill：`skills/asl-general-react-query-hook-composition/`
-
-### 规则
-- Hook 放在 `src/hooks`，命名 `useXxx`。
-- Query Key 使用常量导出，保证跨模块可复用。
-- `useQuery` 负责读，`useMutation` 负责写。
-- 写操作成功后必须精准失效相关 Query Key。
-- Hook 对外返回结构化结果对象（`xxxQuery`、`xxxMutation`）。
-
-### 工作流
-1. 定义 Query Key 常量（`as const`）。
-2. 接入 API 函数实现查询。
-3. 为新增/更新/删除/状态流转建立 mutation。
-4. 在 `onSuccess` 中统一执行缓存失效策略。
-5. 导出返回接口类型，保障页面消费稳定。
-
-### 参考用例
-- `src/hooks/useEmployeeLeave.ts`：同一域内 CRUD + submit/cancel/reopen。
-- `src/hooks/useManagerApproval.ts`：审批后联动失效多个看板/余额/日志缓存。
-
-### 验证清单
-- [ ] Query Key 是否集中声明并导出。
-- [ ] 变更后缓存是否完整失效，无陈旧数据。
-- [ ] 页面是否只使用 Hook，不直接拼装 mutation。
-- [ ] Hook 返回值命名是否统一清晰。
-- [ ] TypeScript 下 mutation 入参/出参类型是否完整。
+### Validation Checklist
+- [ ] Do all newly added API functions return explicit types?
+- [ ] Is there no direct axios call in pages?
+- [ ] Are URLs and business action names readable?
+- [ ] Do all requests go through `httpClient`?
+- [ ] Can error objects be handled by the unified `ApiError`?
 
 ---
 
-## Skill 3: 服务层业务编排与消息封装 Skill
+## Skill 2: React Query Business Hook Composition Skill
 
-- 对应最新 Skill：`skills/asl-general-service-orchestration/`
+- Corresponding latest Skill: `skills/asl-general-react-query-hook-composition/`
 
-### 规则
-- 复杂业务动作放在 `src/services`，不直接堆在页面组件。
-- Service 负责业务语义和结果摘要文案，不负责 UI 状态。
-- Service 输入输出都要强类型化。
-- 页面层只消费 service 结果并触发 toast/弹窗展示。
+### Rules
+- Place Hooks in `src/hooks` and name them `useXxx`.
+- Export Query Keys as constants to ensure reuse across modules.
+- `useQuery` is responsible for reads, and `useMutation` is responsible for writes.
+- After a successful write operation, precisely invalidate related Query Keys.
+- Hooks return structured result objects externally (`xxxQuery`, `xxxMutation`).
 
-### 工作流
-1. 抽取页面里可复用的业务调用组合。
-2. 在 `src/services` 新增服务函数，内部串联 API。
-3. 返回 `message + result` 结构，便于页面统一反馈。
-4. 页面将原始调用替换为 service 调用。
-5. 验证同业务在多个页面可复用。
+### Workflow
+1. Define Query Key constants (`as const`).
+2. Connect API functions to implement queries.
+3. Create mutations for create/update/delete/state-transition operations.
+4. Execute the cache invalidation strategy uniformly in `onSuccess`.
+5. Export return interface types to keep page consumption stable.
 
-### 参考用例
-- `src/services/approvalService.ts`：
+### Reference Cases
+- `src/hooks/useEmployeeLeave.ts`: same-domain CRUD + submit/cancel/reopen.
+- `src/hooks/useManagerApproval.ts`: after approval, invalidate multiple dashboard/balance/log caches together.
+
+### Validation Checklist
+- [ ] Are Query Keys centrally declared and exported?
+- [ ] Is cache invalidation complete after changes, with no stale data?
+- [ ] Do pages only use Hooks rather than directly composing mutations?
+- [ ] Are Hook return values named consistently and clearly?
+- [ ] Are mutation input/output types complete under TypeScript?
+
+---
+
+## Skill 3: Service-Layer Business Orchestration and Message Encapsulation Skill
+
+- Corresponding latest Skill: `skills/asl-general-service-orchestration/`
+
+### Rules
+- Put complex business actions in `src/services`, not directly in page components.
+- Services are responsible for business semantics and result summary copy, not UI state.
+- Service inputs and outputs must be strongly typed.
+- The page layer only consumes service results and triggers toast/modal display.
+
+### Workflow
+1. Extract reusable business call combinations from pages.
+2. Add service functions in `src/services` and chain APIs inside them.
+3. Return a `message + result` structure to facilitate unified page feedback.
+4. Replace raw calls in pages with service calls.
+5. Verify that the same business logic can be reused across multiple pages.
+
+### Reference Cases
+- `src/services/approvalService.ts`:
   - `executeBulkAction`
   - `submitRejectReason`
 
-### 验证清单
-- [ ] 页面中是否移除了重复业务拼接逻辑。
-- [ ] 服务返回是否包含可直接展示的业务摘要。
-- [ ] 是否没有把 UI 组件引用带入 service。
-- [ ] 同一服务是否可被多个页面复用。
-- [ ] 文案是否与动作语义一致（同意/拒绝/回退）。
+### Validation Checklist
+- [ ] Has repeated business composition logic been removed from pages?
+- [ ] Does the service return a business summary that can be displayed directly?
+- [ ] Are UI component references not brought into services?
+- [ ] Can the same service be reused by multiple pages?
+- [ ] Is the copy consistent with the action semantics (approve/reject/return)?
 
 ---
 
-## Skill 4: 页面编排与交互状态机 Skill
+## Skill 4: Page Orchestration and Interaction State Machine Skill
 
-- 对应最新 Skill：`skills/asl-general-page-orchestration-state-machine/`
+- Corresponding latest Skill: `skills/asl-general-page-orchestration-state-machine/`
 
-### 规则
-- 页面组件只负责编排：数据读取、事件绑定、布局组合。
-- 表单、弹窗、行操作、统计卡、日历筛选保持单向数据流。
-- 复杂计算使用纯函数或 `useMemo`，避免渲染期副作用。
-- 错误提示统一通过提取函数（如 `extractErrorMessage`）处理。
+### Rules
+- Page components only perform orchestration: data reading, event binding, and layout composition.
+- Forms, modals, row actions, statistic cards, and calendar filtering maintain one-way data flow.
+- Use pure functions or `useMemo` for complex calculations to avoid side effects during rendering.
+- Error prompts are handled uniformly through extraction functions such as `extractErrorMessage`.
 
-### 工作流
-1. 定义页面 UI 状态（如 `open`、`editing`、`selectedDate`）。
-2. 调用业务 Hook 获取 query/mutation。
-3. 抽离计算函数（如工时计算、过滤逻辑）。
-4. 绑定表单字段联动与操作按钮状态。
-5. 所有异步动作接入 toast 成功/失败反馈。
+### Workflow
+1. Define page UI state, such as `open`, `editing`, and `selectedDate`.
+2. Call business Hooks to obtain query/mutation.
+3. Extract calculation functions, such as work-hour calculation and filtering logic.
+4. Bind form field linkage and action button states.
+5. Connect all asynchronous actions to toast success/failure feedback.
 
-### 参考用例
-- `src/pages/EmployeeLeavePage.tsx`：
-  - 新建/编辑弹窗
-  - 工时自动计算
-  - 日历日期筛选历史记录
-  - 多状态按钮（Edit/Delete/Submit/Cancel/Reopen）
+### Reference Cases
+- `src/pages/EmployeeLeavePage.tsx`:
+  - Create/edit modal
+  - Automatic work-hour calculation
+  - Calendar date filtering for history records
+  - Multi-state buttons (Edit/Delete/Submit/Cancel/Reopen)
 
-### 验证清单
-- [ ] 页面是否只做编排，不直接写请求实现。
-- [ ] 关键状态切换是否可预测（打开/关闭/重置）。
-- [ ] 计算逻辑是否可单独测试。
-- [ ] 异常提示是否统一且可读。
-- [ ] 操作按钮禁用条件是否符合业务规则。
-
----
-
-## Skill 5: 路由与角色鉴权守卫 Skill
-
-- 对应最新 Skill：`skills/asl-general-route-role-guard/`
-
-### 规则
-- 路由集中在 `src/router/AppRouter.tsx`。
-- 角色守卫统一通过 `RoleRoute` 组件实现。
-- 未登录或越权统一重定向至首页。
-- 仅守卫业务页面，不影响公共页面。
-
-### 工作流
-1. 在路由文件新增页面 route。
-2. 定义允许角色列表（`allow`）。
-3. 用 `RoleRoute` 包裹受限页面元素。
-4. 验证 loading、授权、越权三种状态。
-5. 添加兜底 404 与兼容重定向（如 `/home -> /`）。
-
-### 参考用例
-- `src/router/AppRouter.tsx`：
-  - `employee/leave` 仅 employee
-  - `manager/approvals` 仅 manager
-  - `admin/balances` 仅 admin
-
-### 验证清单
-- [ ] 是否所有受限页面都被守卫。
-- [ ] 越权访问是否稳定重定向。
-- [ ] loading 状态是否有可见反馈。
-- [ ] 公共页面是否不受守卫影响。
-- [ ] 路由路径是否与侧边导航一致。
+### Validation Checklist
+- [ ] Does the page only orchestrate and not directly implement requests?
+- [ ] Are key state transitions predictable (open/close/reset)?
+- [ ] Can calculation logic be tested independently?
+- [ ] Are exception prompts unified and readable?
+- [ ] Do action button disabling conditions comply with business rules?
 
 ---
 
-## Skill 6: UI 封装组件优先复用 Skill（Rust-Red）
+## Skill 5: Routing and Role Authorization Guard Skill
 
-- 对应最新 Skill：`skills/asl-general-ui-component-reuse-rust-red/`
+- Corresponding latest Skill: `skills/asl-general-route-role-guard/`
 
-### 规则
-- 页面中优先使用 `src/components/ui` 导出的封装组件。
-- 表单控件必须优先使用 `AppFormField/AppInput/AppSelect/AppDateRangePicker/AppInputNumber/AppTextArea`。
-- 视觉语言遵循 Rust-Red 工业规范：`rounded-sm/rounded-md`、`stone` 系背景边框、关键动作铁锈红。
-- 交互动效统一 `duration-200`，避免不一致动效。
+### Rules
+- Routes are centralized in `src/router/AppRouter.tsx`.
+- Role guards are implemented uniformly through the `RoleRoute` component.
+- Unauthenticated or unauthorized users are uniformly redirected to the home page.
+- Only business pages are guarded; public pages are unaffected.
 
-### 工作流
-1. 从 `src/components/ui/index.ts` 挑选已有组件。
-2. 页面先组合现有组件，必要时再补充新封装。
-3. 样式遵循 design token，不在页面散落临时颜色。
-4. 统一空态、结果态、确认弹窗交互组件。
-5. 做一次 UI 一致性巡检（色调/边框/圆角/可读性）。
+### Workflow
+1. Add the page route in the router file.
+2. Define the allowed role list (`allow`).
+3. Wrap restricted page elements with `RoleRoute`.
+4. Verify the three states: loading, authorized, and unauthorized.
+5. Add fallback 404 and compatibility redirects, such as `/home -> /`.
 
-### 参考用例
-- `src/pages/EmployeeLeavePage.tsx`：AppCard + AppMetricCard + AppTable + AppFormField 系列。
-- `src/components/ui/index.ts`：统一导出与复用入口。
-- `docs/rust-red-ui-standards.md`：品牌规范基线。
+### Reference Cases
+- `src/router/AppRouter.tsx`:
+  - `employee/leave` is employee-only
+  - `manager/approvals` is manager-only
+  - `admin/balances` is admin-only
 
-### 验证清单
-- [ ] 是否绕过了封装组件直接使用原始控件。
-- [ ] 色彩、边框、圆角是否符合 Rust-Red 规范。
-- [ ] 交互态（hover/focus/active/disabled）是否统一。
-- [ ] 页面是否保持企业级高对比可读性。
-- [ ] 构建后样式是否无回退。
+### Validation Checklist
+- [ ] Are all restricted pages guarded?
+- [ ] Does unauthorized access redirect consistently?
+- [ ] Does the loading state have visible feedback?
+- [ ] Are public pages unaffected by guards?
+- [ ] Are route paths consistent with the side navigation?
 
 ---
 
-## Skill 7: 表单校验与派生字段联动 Skill
+## Skill 6: Encapsulated UI Component Reuse First Skill (Rust-Red)
 
-- 对应最新 Skill：`skills/asl-general-form-validation-derived-fields/`
+- Corresponding latest Skill: `skills/asl-general-ui-component-reuse-rust-red/`
 
-### 规则
-- 表单模型先定义 TypeScript 接口（如 `LeaveFormValues`）。
-- 必填、范围、业务约束放在 `Form` 规则和按钮禁用条件中双重守护。
-- 派生字段（如请假时长）使用联动计算自动写入，避免手工输入偏差。
-- 业务阈值异常通过显式 Alert 呈现。
+### Rules
+- Prefer using encapsulated components exported from `src/components/ui` in pages.
+- Form controls must preferably use `AppFormField/AppInput/AppSelect/AppDateRangePicker/AppInputNumber/AppTextArea`.
+- The visual language follows the Rust-Red industrial standard: `rounded-sm/rounded-md`, `stone` backgrounds and borders, and rust red for key actions.
+- Use `duration-200` uniformly for interaction animations to avoid inconsistent effects.
 
-### 工作流
-1. 定义表单值类型与默认值。
-2. 绑定 `Form.useWatch` 监听关键字段。
-3. 在日期/模式变更时触发派生计算函数。
-4. 将派生值回写到受控字段（如 `durationDays`）。
-5. 根据校验结果控制 Save/Submit 可用状态。
+### Workflow
+1. Select existing components from `src/components/ui/index.ts`.
+2. Compose pages from existing components first; add new encapsulated components only when necessary.
+3. Follow design tokens for styling; do not scatter temporary colors in pages.
+4. Unify empty-state, result-state, and confirmation modal interaction components.
+5. Perform one UI consistency inspection (tone/border/radius/readability).
 
-### 参考用例
-- `src/pages/EmployeeLeavePage.tsx`：
+### Reference Cases
+- `src/pages/EmployeeLeavePage.tsx`: AppCard + AppMetricCard + AppTable + AppFormField series.
+- `src/components/ui/index.ts`: unified export and reuse entry point.
+- `docs/rust-red-ui-standards.md`: brand standards baseline.
+
+### Validation Checklist
+- [ ] Were encapsulated components bypassed in favor of raw controls?
+- [ ] Do colors, borders, and radius comply with the Rust-Red standard?
+- [ ] Are interaction states (hover/focus/active/disabled) unified?
+- [ ] Does the page maintain enterprise-grade high-contrast readability?
+- [ ] Are there no style fallbacks after build?
+
+---
+
+## Skill 7: Form Validation and Derived-Field Linkage Skill
+
+- Corresponding latest Skill: `skills/asl-general-form-validation-derived-fields/`
+
+### Rules
+- Define a TypeScript interface for the form model first, such as `LeaveFormValues`.
+- Put required, range, and business constraints into both `Form` rules and button disabling conditions as dual guards.
+- Use linked calculations to automatically write derived fields, such as leave duration, to avoid manual input deviations.
+- Business threshold exceptions are displayed through explicit Alerts.
+
+### Workflow
+1. Define form value types and default values.
+2. Bind `Form.useWatch` to watch key fields.
+3. Trigger derived calculation functions when dates/modes change.
+4. Write derived values back to controlled fields, such as `durationDays`.
+5. Control Save/Submit availability based on validation results.
+
+### Reference Cases
+- `src/pages/EmployeeLeavePage.tsx`:
   - `calculateWorkdayDuration`
-  - `durationMode + dateRange` 联动
-  - 年假额度不足禁用保存并显示告警
+  - `durationMode + dateRange` linkage
+  - Disable save and show an alert when annual leave quota is insufficient
 
-### 验证清单
-- [ ] 表单类型定义是否完整。
-- [ ] 派生字段是否不会出现 NaN/空值提交。
-- [ ] 必填与业务规则是否都可阻止非法提交。
-- [ ] 校验提示是否清晰。
-- [ ] 编辑态与新建态是否共享同一套规则。
-
----
-
-## Skill 8: 交付前一致性验证 Skill
-
-- 对应最新 Skill：`skills/asl-general-delivery-consistency-validation/`
-
-### 规则
-- 每次功能改动后必须执行类型检查与构建验证。
-- 至少进行一轮关键业务路径手工回归。
-- 验证内容覆盖：数据流、权限、UI 规范、异常处理。
-- 发现问题优先修复架构层复用点，避免页面局部打补丁。
-
-### 工作流
-1. 执行静态验证（TypeScript/ESLint/Build）。
-2. 按角色回归核心流程（employee/manager/admin）。
-3. 检查 Query 缓存更新与页面刷新一致性。
-4. 检查 Rust-Red UI 一致性。
-5. 记录风险与待补测试点，形成交付备注。
-
-### 参考用例
-- 典型命令：`npm run build`
-- 典型流程：员工提交请假 -> 经理审批 -> 员工列表与余额联动更新
-
-### 验证清单
-- [ ] 构建通过且无新增类型错误。
-- [ ] 三角色主流程可走通。
-- [ ] 缓存失效后页面数据一致。
-- [ ] 错误路径有明确反馈（toast/alert）。
-- [ ] UI 规范检查通过（色调、圆角、边框、可读性）。
+### Validation Checklist
+- [ ] Is the form type definition complete?
+- [ ] Do derived fields avoid NaN/empty-value submissions?
+- [ ] Can both required and business rules block invalid submissions?
+- [ ] Are validation prompts clear?
+- [ ] Do edit mode and create mode share the same rule set?
 
 ---
 
-## 使用建议（落地方式）
-- 将本文件作为项目级技能手册，新增页面时先匹配最接近的 Skill 再编码。
-- PR 描述建议引用“Skill 编号 + 验证清单结果”，提高评审效率。
-- 如需自动调用，请优先引用工作区根目录 `skills/` 下对应目录，而不是 `.github/skills` 中的旧副本。
+## Skill 8: Pre-Delivery Consistency Validation Skill
+
+- Corresponding latest Skill: `skills/asl-general-delivery-consistency-validation/`
+
+### Rules
+- After every feature change, type checking and build validation must be executed.
+- Perform at least one manual regression pass for key business paths.
+- Validation covers data flow, permissions, UI standards, and exception handling.
+- When issues are found, prioritize fixing architecture-level reuse points to avoid page-local patches.
+
+### Workflow
+1. Run static validation (TypeScript/ESLint/Build).
+2. Regress core flows by role (employee/manager/admin).
+3. Check consistency between Query cache updates and page refreshes.
+4. Check Rust-Red UI consistency.
+5. Record risks and pending test points to form delivery notes.
+
+### Reference Cases
+- Typical command: `npm run build`
+- Typical flow: employee submits a leave request -> manager approves -> employee list and balance update together
+
+### Validation Checklist
+- [ ] Build passes with no new type errors.
+- [ ] Main flows for all three roles can be completed.
+- [ ] Page data is consistent after cache invalidation.
+- [ ] Error paths have clear feedback (toast/alert).
+- [ ] UI standards checks pass (tone, radius, border, readability).
+
+---
+
+## Usage Recommendations (Implementation Approach)
+- Use this file as the project-level skill handbook. When adding a new page, match the closest Skill before coding.
+- PR descriptions are recommended to reference “Skill number + validation checklist results” to improve review efficiency.
+- If automatic invocation is needed, prefer referencing the corresponding directories under the workspace root `skills/` rather than old copies under `.github/skills`.
