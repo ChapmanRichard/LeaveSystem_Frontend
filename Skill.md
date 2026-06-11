@@ -1,4 +1,3 @@
-# AskLeave 前端复用技能库（映射工作区最新 Skills）
 # AskLeave Frontend Reuse Skill Library (Mapped to the Latest Workspace Skills)
 
 > Note: the latest available Skills are based on the workspace root `skills/` directory. This document maintains the mapping of “frontend scenario -> external skills directory” and no longer uses `.github/skills` as the primary index.
